@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs the command line from the built jar: ./corbelwork solve examples/queens.cw --all
+set -eu
+DIR="$(cd "$(dirname "$0")" && pwd)"
+[ -f "$DIR/out/corbelwork.jar" ] || "$DIR/build.sh" >/dev/null
+exec "${JAVA_HOME:+$JAVA_HOME/bin/}java" -Xss16m -jar "$DIR/out/corbelwork.jar" "$@"

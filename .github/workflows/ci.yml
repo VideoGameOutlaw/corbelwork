@@ -1,0 +1,52 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  java:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: build and test
+        run: ./build.sh test
+      - name: planted bugs are all caught
+        run: ./build.sh planted
+      - name: command line on the examples
+        run: |
+          test "$(./corbelwork solve examples/queens.cw --all | grep -c -- ----------)" -eq 92
+          ./corbelwork solve examples/jobshop.cw --opt | grep -q 'objective = 55;'
+          ./corbelwork solve examples/sudoku.cw --all | grep -q '^x = \[8, 1, 2, 7, 5, 3, 6, 4, 9,'
+          ./corbelwork stats examples/magic.cw
+          ./corbelwork bench --quick
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.18
+          cache: npm
+      - run: npm ci
+      - name: the recorded Java run is current
+        run: ./corbelwork record | diff - web/test/fixtures/recorded.json
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser

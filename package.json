@@ -1,0 +1,20 @@
+{
+  "name": "corbelwork-web",
+  "version": "0.1.0",
+  "description": "The browser page for Corbelwork: propagation and search of a finite-domain constraint solver, ported to TypeScript.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "typecheck": "tsc -p web/tsconfig.json --noEmit",
+    "build": "node web/build.mjs",
+    "test": "node --test web/test/*.test.ts",
+    "test:browser": "node web/e2e/page.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.0",
+    "playwright": "1.65.0",
+    "typescript": "5.9.3"
+  }
+}

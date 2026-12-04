@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corbelwork</title>
+<meta name="description" content="A finite-domain constraint solver: propagation and search, here in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="vault">
+  <svg class="arch" viewBox="0 6 640 144" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false"><g stroke="#8a6a3e" stroke-width="1.5"><rect x="0" y="132" width="52" height="18" fill="#e3d0aa"/><rect x="52" y="132" width="18" height="18" fill="#e3d0aa"/><rect x="588" y="132" width="52" height="18" fill="#dcc8a0"/><rect x="570" y="132" width="18" height="18" fill="#e3d0aa"/><rect x="0" y="114" width="34" height="18" fill="#dcc8a0"/><rect x="34" y="114" width="74" height="18" fill="#d9c39a"/><rect x="606" y="114" width="34" height="18" fill="#dcc8a0"/><rect x="556" y="114" width="50" height="18" fill="#d9c39a"/><rect x="532" y="114" width="24" height="18" fill="#d9c39a"/><rect x="0" y="96" width="52" height="18" fill="#cfb487"/><rect x="52" y="96" width="45" height="18" fill="#d9c39a"/><rect x="97" y="96" width="49" height="18" fill="#dcc8a0"/><rect x="588" y="96" width="52" height="18" fill="#dcc8a0"/><rect x="522" y="96" width="66" height="18" fill="#d9c39a"/><rect x="494" y="96" width="28" height="18" fill="#e3d0aa"/><rect x="0" y="78" width="34" height="18" fill="#cfb487"/><rect x="34" y="78" width="71" height="18" fill="#d9c39a"/><rect x="105" y="78" width="79" height="18" fill="#d9c39a"/><rect x="606" y="78" width="34" height="18" fill="#d9c39a"/><rect x="541" y="78" width="65" height="18" fill="#c9a977"/><rect x="456" y="78" width="85" height="18" fill="#dcc8a0"/><rect x="0" y="60" width="52" height="18" fill="#dcc8a0"/><rect x="52" y="60" width="66" height="18" fill="#d9c39a"/><rect x="118" y="60" width="54" height="18" fill="#d9c39a"/><rect x="172" y="60" width="50" height="18" fill="#cfb487"/><rect x="588" y="60" width="52" height="18" fill="#cfb487"/><rect x="520" y="60" width="68" height="18" fill="#cfb487"/><rect x="450" y="60" width="70" height="18" fill="#e3d0aa"/><rect x="418" y="60" width="32" height="18" fill="#e3d0aa"/><rect x="0" y="42" width="34" height="18" fill="#e3d0aa"/><rect x="34" y="42" width="56" height="18" fill="#cfb487"/><rect x="90" y="42" width="69" height="18" fill="#c9a977"/><rect x="159" y="42" width="55" height="18" fill="#c9a977"/><rect x="214" y="42" width="46" height="18" fill="#cfb487"/><rect x="606" y="42" width="34" height="18" fill="#e3d0aa"/><rect x="555" y="42" width="51" height="18" fill="#d9c39a"/><rect x="493" y="42" width="62" height="18" fill="#e3d0aa"/><rect x="435" y="42" width="58" height="18" fill="#cfb487"/><rect x="380" y="42" width="55" height="18" fill="#d9c39a"/><rect x="0" y="24" width="52" height="18" fill="#c9a977"/><rect x="52" y="24" width="50" height="18" fill="#d9c39a"/><rect x="102" y="24" width="70" height="18" fill="#c9a977"/><rect x="172" y="24" width="63" height="18" fill="#dcc8a0"/><rect x="235" y="24" width="63" height="18" fill="#e3d0aa"/><rect x="588" y="24" width="52" height="18" fill="#cfb487"/><rect x="525" y="24" width="63" height="18" fill="#c9a977"/><rect x="474" y="24" width="51" height="18" fill="#d9c39a"/><rect x="411" y="24" width="63" height="18" fill="#d9c39a"/><rect x="342" y="24" width="69" height="18" fill="#c9a977"/><rect x="0" y="6" width="81" height="18" fill="#e3d0aa"/><rect x="559" y="6" width="81" height="18" fill="#cfb487"/><rect x="81" y="6" width="70" height="18" fill="#cfb487"/><rect x="489" y="6" width="70" height="18" fill="#cfb487"/><rect x="151" y="6" width="84" height="18" fill="#cfb487"/><rect x="405" y="6" width="84" height="18" fill="#e3d0aa"/><rect x="235" y="6" width="33" height="18" fill="#dcc8a0"/><rect x="372" y="6" width="33" height="18" fill="#c9a977"/><rect x="268" y="6" width="104" height="18" fill="#b98c4e"/></g></svg>
+  <div class="lintel">
+    <h1>Corbelwork</h1>
+    <p class="lead">A finite-domain constraint solver: propagation and search, here in your browser.</p>
+    <p class="small"><a href="https://github.com/VideoGameOutlaw/corbelwork">Source on GitHub</a>. This page runs a TypeScript port of the Java solver and checks its counts against runs recorded from the Java build.</p>
+  </div>
+</header>
+<main>
+  <section class="course" aria-labelledby="pick-h">
+    <h2 id="pick-h">Puzzle</h2>
+    <div class="row">
+      <label>Puzzle <select id="puzzle">
+        <option value="queens">N-queens</option>
+        <option value="sudoku-easy">Sudoku, easy</option>
+        <option value="sudoku-hard">Sudoku, hard</option>
+        <option value="schedule">Six-job schedule</option>
+      </select></label>
+      <label id="n-box">Board size <select id="n"></select></label>
+      <label>alldifferent level <select id="level">
+        <option value="value">value (forward checking)</option>
+        <option value="bounds">bounds (Hall intervals)</option>
+        <option value="domain">domain (Régin)</option>
+      </select></label>
+    </div>
+    <p id="about" class="note"></p>
+    <dl class="counters">
+      <div><dt>Solutions</dt><dd id="c-solutions">0</dd></div>
+      <div><dt>Nodes</dt><dd id="c-nodes">0</dd></div>
+      <div><dt>Fails</dt><dd id="c-fails">0</dd></div>
+      <div><dt>Propagations</dt><dd id="c-props">0</dd></div>
+    </dl>
+    <p id="verdict" class="verdict" role="status"></p>
+  </section>
+
+  <section class="course" aria-labelledby="dom-h">
+    <h2 id="dom-h">Domains under propagation</h2>
+    <p class="note">Each cell is a value still possible for a variable. Step through the propagator runs and decisions up to the first solution: values just removed glow brick red, then fade; fixed values are set in ochre.</p>
+    <svg id="domains" role="img" aria-label="Domains of the variables"></svg>
+    <div class="row controls">
+      <button id="step" type="button">Step</button>
+      <button id="run" type="button">Run</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+    <p id="step-status" class="status" aria-live="polite"></p>
+  </section>
+
+  <section class="course" aria-labelledby="tree-h">
+    <h2 id="tree-h">Search tree</h2>
+    <p class="note">Left branches set a variable to its smallest value, right branches remove that value. <span class="key fail">failure</span> <span class="key sol">solution</span> <span class="key here">this step</span></p>
+    <svg id="tree" role="img" aria-label="Search tree"></svg>
+    <p id="tree-note" class="note"></p>
+  </section>
+
+  <section class="course" aria-labelledby="match-h">
+    <h2 id="match-h">Matching graph</h2>
+    <p class="note">One alldifferent at the current step: variables above, values below, an edge for each value in a domain. The thick ochre edges are a maximum matching; dashed red edges belong to no maximum matching, so Régin's strongly connected component filtering removes them.</p>
+    <div class="row">
+      <label>Constraint <select id="group"></select></label>
+    </div>
+    <svg id="matching" role="img" aria-label="Matching graph"></svg>
+    <p id="match-note" class="note"></p>
+  </section>
+
+  <section class="course" id="gantt-box" aria-labelledby="gantt-h">
+    <h2 id="gantt-h">Schedule</h2>
+    <p class="note">Six unit jobs on one machine in slots 0 to 5. Job 0 before 2, 1 before 3, 2 before 4, 3 before 5; each job pays a penalty for its slot and the total may be at most 4.</p>
+    <div class="row">
+      <label>Solution <select id="sol"></select></label>
+    </div>
+    <svg id="gantt" role="img" aria-label="Gantt chart of the schedule"></svg>
+  </section>
+</main>
+<footer class="small">MIT licence. Built by Claude Opus 5.5, published as an experiment.</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
