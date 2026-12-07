@@ -89,6 +89,8 @@ Arrays are indexed from their declared lower bound, and a range like `5..1` is e
 | ft06 portfolio | | 396 | 257 | 0.024–0.033 | 55, proved |
 | TSP, 11 seeded cities, circuit + element | | 353 | 323 | 0.014–0.017 | 376, proved |
 
+The benchmark builds its models in Java (`Examples.java`), not from the files in `examples/`, and the Sudoku rows search the whole tree to count solutions. `./corbelwork solve examples/sudoku.cw` therefore prints different counts: it stops at the first solution after 32 nodes and 26 failures, and with `--all` it reaches the 51 nodes and 51 failures of the domain row.
+
 Throughput is about 3,000 to 80,000 nodes and 0.15 to 5 million propagator runs per second depending on the model. The quasigroup rows are the clearest case for stronger propagation: domain-consistent alldifferent needs about a hundredth of the nodes of bounds consistency and a thousandth of forward checking. On N-queens the extra strength does not pay: bounds and domain consistency prune the same nodes, and forward checking is fastest per solution.
 
 ## Tests
